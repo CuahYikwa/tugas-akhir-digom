@@ -1,0 +1,195 @@
+:root {
+    --navy-primary: #0F294A;
+    --navy-dark: #09192F;
+    --navy-hover: #183B68;
+    --gold-accent: #D4AF37;
+    --bg-admin: #F4F6F9;
+    --sidebar-width: 270px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-admin);
+    color: #1E293B;
+    overflow-x: hidden;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+    color: #FFFFFF;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1040;
+    transition: all 0.3s ease;
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.sidebar-brand {
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.18);
+    color: var(--gold-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.sidebar-heading {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.45);
+    padding: 1.1rem 1.5rem 0.4rem;
+    font-weight: 700;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0.5rem 0.85rem;
+    margin: 0;
+}
+
+.sidebar-menu .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    padding: 0.72rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.sidebar-menu .nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(212, 175, 55, 0.8);
+}
+
+.sidebar-menu .nav-link:hover {
+    background-color: var(--navy-hover);
+    color: #FFFFFF;
+}
+
+.sidebar-menu .nav-link.active {
+    background-color: var(--gold-accent);
+    color: var(--navy-dark);
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.25);
+}
+
+.sidebar-menu .nav-link.active i {
+    color: var(--navy-dark);
+}
+
+/* Main Content Wrapper */
+.admin-main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.admin-topbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.9rem 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-content {
+    padding: 1.75rem;
+    flex-grow: 1;
+}
+
+/* Cards & Stats */
+.stat-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 1.4rem;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 4px 16px rgba(15, 41, 74, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 41, 74, 0.09);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.card-admin {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 4px 16px rgba(15, 41, 74, 0.04);
+}
+
+.btn-navy {
+    background-color: var(--navy-primary);
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-navy:hover {
+    background-color: var(--navy-dark);
+    color: var(--gold-accent);
+}
+
+/* Responsive Sidebar Mobile */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        left: calc(-1 * var(--sidebar-width));
+    }
+    .admin-sidebar.show {
+        left: 0;
+    }
+    .admin-main {
+        margin-left: 0;
+    }
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1035;
+    }
+    .sidebar-backdrop.show {
+        display: block;
+    }
+}
